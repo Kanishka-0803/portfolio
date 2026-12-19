@@ -22,17 +22,31 @@ navToggle.addEventListener("click", () => {
 
 navLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 12);
-
-  const currentSection = sections
-    .filter((section) => section.getBoundingClientRect().top <= 140)
-    .at(-1);
+const updateActiveNav = () => {
+  const marker = window.innerHeight * 0.35;
+  const currentSection = sections.findLast((section) => {
+    const bounds = section.getBoundingClientRect();
+    return bounds.top <= marker && bounds.bottom > marker;
+  });
 
   navLinks.forEach((link) => {
-    link.classList.toggle("active", currentSection && link.hash === `#${currentSection.id}`);
+    const isActive = currentSection && link.hash === `#${currentSection.id}`;
+    link.classList.toggle("active", Boolean(isActive));
+
+    if (isActive) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
+};
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 12);
+  updateActiveNav();
 }, { passive: true });
+
+updateActiveNav();
 
 const revealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach((entry) => {
