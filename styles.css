@@ -165,10 +165,10 @@ button {
 
 .hero h1 {
   font-family: "Manrope", sans-serif;
-  font-size: clamp(4.2rem, 8vw, 7.4rem);
+  font-size: clamp(2.8rem, 5.4vw, 5.4rem);
   font-weight: 800;
   letter-spacing: -0.07em;
-  line-height: 0.88;
+  line-height: 1.02;
 }
 
 .hero h1 span {
@@ -467,6 +467,14 @@ button {
   background: var(--lilac);
 }
 
+.project-art-peach {
+  background: var(--peach);
+}
+
+.project-art-sky {
+  background: #d7e5f2;
+}
+
 .browser-bar {
   position: absolute;
   top: 44px;
@@ -577,6 +585,9 @@ button {
 }
 
 .project-content {
+  display: flex;
+  min-height: 315px;
+  flex-direction: column;
   padding: 26px 28px 30px;
 }
 
@@ -604,6 +615,7 @@ button {
 
 .project-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 22px;
 }
@@ -696,31 +708,20 @@ footer {
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr 0.72fr;
+    grid-template-columns: 1fr;
     gap: 20px;
   }
 
   .hero h1 {
-    font-size: clamp(3.8rem, 10vw, 6rem);
+    font-size: clamp(3rem, 8vw, 5rem);
   }
 
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .skill-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 24px;
-  }
-
-  .skill-icon {
-    grid-row: span 2;
-    margin-bottom: 0;
-  }
-
-  .skill-card h3 {
-    margin-bottom: 12px;
+    display: block;
   }
 
   .contact-panel {
@@ -789,7 +790,7 @@ footer {
   }
 
   .hero h1 {
-    font-size: clamp(3.6rem, 18vw, 5.2rem);
+    font-size: clamp(2.8rem, 11vw, 4.4rem);
   }
 
   .hero-visual {
@@ -815,8 +816,20 @@ footer {
     margin-bottom: 34px;
   }
 
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    display: block;
+  }
+
+  .skill-icon {
+    margin-bottom: 20px;
   }
 
   .project-art {
