@@ -4,6 +4,7 @@ const navMenu = document.querySelector(".nav-menu");
 const navLinks = [...document.querySelectorAll(".nav-menu a")];
 const sections = [...document.querySelectorAll("main section[id]")];
 const revealElements = document.querySelectorAll(".reveal");
+const backToTopLink = document.querySelector('footer a[href="#top"]');
 
 const closeMenu = () => {
   navToggle.setAttribute("aria-expanded", "false");
@@ -21,6 +22,11 @@ navToggle.addEventListener("click", () => {
 });
 
 navLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+backToTopLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 const updateActiveNav = () => {
   const marker = window.innerHeight * 0.35;
