@@ -165,10 +165,10 @@ button {
 
 .hero h1 {
   font-family: "Manrope", sans-serif;
-  font-size: clamp(2.8rem, 5.4vw, 5.4rem);
+  font-size: clamp(4.2rem, 8vw, 7.4rem);
   font-weight: 800;
   letter-spacing: -0.07em;
-  line-height: 1.02;
+  line-height: 0.88;
 }
 
 .hero h1 span {
@@ -324,6 +324,37 @@ button {
   max-width: 540px;
   margin-top: 18px;
   color: var(--muted);
+}
+
+.about-section {
+  padding-top: 40px;
+}
+
+.about-panel {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 70px;
+  padding: 70px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.about-panel .section-heading {
+  margin-bottom: 0;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.about-copy strong {
+  color: var(--ink);
 }
 
 .skills-grid {
@@ -724,6 +755,11 @@ footer {
     display: block;
   }
 
+  .about-panel {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
   .contact-panel {
     grid-template-columns: 1fr;
     gap: 50px;
@@ -814,6 +850,10 @@ footer {
 
   .section-heading {
     margin-bottom: 34px;
+  }
+
+  .about-panel {
+    padding: 42px 28px;
   }
 
   .skills-grid {
