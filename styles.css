@@ -771,6 +771,10 @@ footer {
     width: min(100% - 32px, 1120px);
   }
 
+  .site-header {
+    backdrop-filter: none;
+  }
+
   .nav {
     height: 68px;
   }
@@ -813,8 +817,12 @@ footer {
   }
 
   .nav-menu a {
+    display: block;
+    width: 100%;
     font-family: "Manrope", sans-serif;
     font-size: 2.1rem;
+    line-height: 1.2;
+    text-align: center;
   }
 
   .hero {
